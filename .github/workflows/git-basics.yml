@@ -21,3 +21,22 @@ jobs:
 
           echo "Application Directory Sizes (each repo size):"
           du -sh monorepo/projects/*
+      - name: Install Git Filter Repo
+        run: |
+          python3 -m pip install git-filter-repo
+          git filter-repo --version
+      - name: Analyze Git Repository
+        run: |
+          cd monorepo
+          git filter-repo --analyze
+
+      - name: View Analysis Reports
+        run: |
+          echo "Available Reports:"
+          ls -lh monorepo/.git/filter-repo/analysis/
+
+          echo "File Size Analysis:"
+          cat monorepo/.git/filter-repo/analysis/path-all-sizes.txt
+
+          echo "Directory Size Analysis:"
+          cat monorepo/.git/filter-repo/analysis/directories-all-sizes.txt
