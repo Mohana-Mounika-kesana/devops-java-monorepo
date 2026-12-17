@@ -40,3 +40,6 @@ jobs:
 
           echo "Directory Size Analysis:"
           cat monorepo/.git/filter-repo/analysis/directories-all-sizes.txt
+      - name: Create a Bare Repo
+        run: git clone --bare monorepo calculator-bare.git
+      
