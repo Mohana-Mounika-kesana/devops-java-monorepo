@@ -46,4 +46,16 @@ jobs:
         run: |
           cd calculator-bare.git
           git filter-repo --subdirectory-filter projects/calculator-app
+      - name: Verify Calculator Repository
+        run: |
+          cd calculator-bare.git
+
+          echo "Remaining Git History:"
+          git log --oneline -10
+
+          echo "Files in Calculator Repository:"
+          git ls-tree -r --name-only HEAD
+
+          echo "Filtered Repository Size:"
+          du -sh .
       
