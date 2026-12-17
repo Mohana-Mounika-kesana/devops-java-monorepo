@@ -58,4 +58,16 @@ jobs:
 
           echo "Filtered Repository Size:"
           du -sh .
+      - name: Push Filtered Calculator to GitHub
+        env:
+          GH_TOKEN: ${{ secrets.CALCULATOR_REPO_TOKEN }}
+        run: |
+          cd calculator-bare.git
+
+          git remote add new-origin https://github.com/Mohana-Mounika-kesana/calculator-extracted.git
+
+          AUTH_HEADER=$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w 0)
+
+          git -c http.extraheader="AUTHORIZATION: basic $AUTH_HEADER" \
+            push new-origin --mirror
       
