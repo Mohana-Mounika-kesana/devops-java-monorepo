@@ -11,3 +11,13 @@ jobs:
       - name: Clone Monorepo
         run: |
           time git clone https://github.com/${{ github.repository }}.git monorepo
+      - name: Check Repository Size
+        run: |
+          echo "Total Repository Size:"
+          du -sh monorepo
+
+          echo "Git History Size:"
+          du -sh monorepo/.git
+
+          echo "Application Directory Sizes (each repo size):"
+          du -sh monorepo/projects/*
