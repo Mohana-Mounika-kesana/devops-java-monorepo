@@ -1,0 +1,13 @@
+name: Git Basics Lab
+
+on:
+  workflow_dispatch:
+
+jobs:
+  git-basics:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Clone Monorepo
+        run: |
+          time git clone https://github.com/${{ github.repository }}.git monorepo
