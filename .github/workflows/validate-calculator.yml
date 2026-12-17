@@ -1,0 +1,37 @@
+name: Validate Extracted Calculator
+
+on:
+  workflow_dispatch:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Clone Original Monorepo
+        run: |
+          echo "Original Repository Clone Time:"
+          time git clone https://github.com/${{ github.repository }}.git monorepo
+
+      - name: Clone Extracted Calculator
+        run: |
+          echo "Extracted Repository Clone Time:"
+          time git clone https://github.com/Mohana-Mounika-kesana/calculator-extracted.git calculator-new
+
+      - name: Compare Repository Sizes
+        run: |
+          echo "Original Monorepo Size:"
+          du -sh monorepo
+          du -sh monorepo/.git
+
+          echo "Extracted Calculator Size:"
+          du -sh calculator-new
+          du -sh calculator-new/.git
+
+      - name: Verify Extracted Files
+        run: |
+          echo "Calculator Commit History:"
+          git -C calculator-new log --oneline
+
+          echo "Calculator Files:"
+          git -C calculator-new ls-tree -r --name-only HEAD
