@@ -43,5 +43,7 @@ jobs:
       - name: Create a Bare Repo
         run: git clone --bare monorepo calculator-bare.git
       - name: Extract the Calculator application
-        run: git filter-repo --subdirectory-filter projects/calculator-app
+        run: |
+          cd calculator-bare.git
+          git filter-repo --subdirectory-filter projects/calculator-app
       
